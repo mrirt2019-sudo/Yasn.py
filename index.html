@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YASIN.PY - مساعد الذكاء الاصطناعي للبايثون</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- الخلفية ثلاثية الأبعاد -->
+    <canvas id="bgCanvas"></canvas>
+    
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fab fa-python"></i>
+                <h1>YASIN.PY</h1>
+            </div>
+            <div class="nav-links">
+                <a href="#home" class="active">الرئيسية</a>
+                <a href="#features">الميزات</a>
+                <a href="#subscription">الاشتراك</a>
+                <a href="#about">حول</a>
+                <div class="user-info">
+                    <span id="username">زائر</span>
+                    <div class="user-status" id="userStatus"></div>
+                </div>
+                <button id="loginBtn" class="btn-login">تسجيل الدخول</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- قسم الترحيب -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h2>مرحباً بك في <span class="highlight">YASIN.PY</span></h2>
+                <p>مساعد الذكاء الاصطناعي المتخصص في برمجة بايثون. احصل على مساعدة فورية في كتابة الكود، تصحيح الأخطاء، وتعلم مفاهيم جديدة.</p>
+                <div class="hero-buttons">
+                    <button id="startChat" class="btn-primary">ابدأ المحادثة الآن</button>
+                    <button id="learnMore" class="btn-secondary">تعرف على المزيد</button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="python-logo-3d">
+                    <i class="fab fa-python"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- واجهة المحادثة -->
+    <section id="chat" class="chat-section">
+        <div class="chat-container">
+            <div class="chat-header">
+                <h3><i class="fas fa-robot"></i> مساعد YASIN.PY للبايثون</h3>
+                <div class="chat-info">
+                    <span id="tokenCount">الرصيد: 10 طلبات</span>
+                    <button id="upgradeBtn" class="btn-upgrade">ترقية الاشتراك</button>
+                </div>
+            </div>
+            
+            <div class="chat-messages" id="chatMessages">
+                <!-- الرسائل تظهر هنا -->
+                <div class="message bot">
+                    <div class="message-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-content">
+                        <div class="message-sender">YASIN.PY</div>
+                        <div class="message-text">مرحباً! أنا مساعدك الخاص للبرمجة بلغة بايثون. كيف يمكنني مساعدتك اليوم؟ يمكنك أن تسألني عن أي شيء يتعلق بالبايثون: كتابة كود، تصحيح أخطاء، شرح مفاهيم، أو حتى مشاريع متقدمة.</div>
+                        <div class="message-time">الآن</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chat-input-container">
+                <div class="input-wrapper">
+                    <textarea id="messageInput" placeholder="اكتب سؤالك عن البايثون هنا... (اضغط Enter للإرسال، Shift+Enter لسطر جديد)"></textarea>
+                    <button id="sendBtn" class="btn-send">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                <div class="input-actions">
+                    <button class="action-btn" id="clearChat"><i class="fas fa-trash"></i> مسح المحادثة</button>
+                    <button class="action-btn" id="suggestCode"><i class="fas fa-code"></i> اقتراح كود</button>
+                    <button class="action-btn" id="explainConcept"><i class="fas fa-lightbulb"></i> شرح مفهوم</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الميزات -->
+    <section id="features" class="features">
+        <h2 class="section-title">ميزات YASIN.PY</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-code"></i>
+                </div>
+                <h3>كتابة وتصحيح الكود</h3>
+                <p>ساعدك في كتابة كود بايثون فعال وخالٍ من الأخطاء، وتصحيح أي مشاكل تواجهك.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h3>شرح المفاهيم</h3>
+                <p>شرح مفاهيم البايثون ببساطة مع أمثلة عملية لفهم أعمق.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-project-diagram"></i>
+                </div>
+                <h3>مشاريع متكاملة</h3>
+                <p>مساعدتك في بناء مشاريع بايثون كاملة من الصفر إلى النهاية.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3>إجابات فورية</h3>
+                <p>احصل على إجابات فورية لأسئلتك البرمجية بدون انتظار.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الاشتراك -->
+    <section id="subscription" class="subscription">
+        <h2 class="section-title">خطط الاشتراك</h2>
+        <div class="plans-container">
+            <div class="plan-card">
+                <div class="plan-header">
+                    <h3>مجاني</h3>
+                    <div class="plan-price">0$ <span>/شهر</span></div>
+                </div>
+                <ul class="plan-features">
+                    <li><i class="fas fa-check"></i> 10 طلبات يومية</li>
+                    <li><i class="fas fa-check"></i> إجابات أساسية</li>
+                    <li><i class="fas fa-check"></i> دعم الكود الأساسي</li>
+                    <li><i class="fas fa-times"></i> مشاريع متقدمة</li>
+                    <li><i class="fas fa-times"></i> أولوية في الردود</li>
+                </ul>
+                <button class="btn-plan current">الخطة الحالية</button>
+            </div>
+            
+            <div class="plan-card popular">
+                <div class="plan-badge">الأكثر شيوعاً</div>
+                <div class="plan-header">
+                    <h3>المحترف</h3>
+                    <div class="plan-price">5$ <span>/شهر</span></div>
+                </div>
+                <ul class="plan-features">
+                    <li><i class="fas fa-check"></i> طلبات غير محدودة</li>
+                    <li><i class="fas fa-check"></i> إجابات متقدمة</li>
+                    <li><i class="fas fa-check"></i> مشاريع كاملة</li>
+                    <li><i class="fas fa-check"></i> أولوية في الردود</li>
+                    <li><i class="fas fa-check"></i> دعم مخصص</li>
+                </ul>
+                <button class="btn-plan" id="proSubscribe">اشتراك عبر تيليجرام</button>
+            </div>
+            
+            <div class="plan-card">
+                <div class="plan-header">
+                    <h3>المتميز</h3>
+                    <div class="plan-price">10$ <span>/شهر</span></div>
+                </div>
+                <ul class="plan-features">
+                    <li><i class="fas fa-check"></i> كل ميزات المحترف</li>
+                    <li><i class="fas fa-check"></i> مراجعة مشاريع شخصية</li>
+                    <li><i class="fas fa-check"></i> جلسات تعليمية مباشرة</li>
+                    <li><i class="fas fa-check"></i> كود مخصص لك فقط</li>
+                    <li><i class="fas fa-check"></i> تحديثات أولوية</li>
+                </ul>
+                <button class="btn-plan" id="premiumSubscribe">اشتراك عبر تيليجرام</button>
+            </div>
+        </div>
+        
+        <div class="payment-info">
+            <h3><i class="fab fa-telegram"></i> الدفع عبر تيليجرام</h3>
+            <p>للاشتراك في الخطط المدفوعة، يرجى التواصل مع المطور عبر بوت تيليجرام:</p>
+            <div class="telegram-info">
+                <p><strong>معرف البوت:</strong> @YASIN_VIP_BOT</p>
+                <p><strong>معرف المطور:</strong> @YASIN_VIPXIT</p>
+                <p><strong>رقم معرف الدفع:</strong> 6808885369</p>
+            </div>
+            <button class="btn-telegram" id="openTelegram">
+                <i class="fab fa-telegram"></i> الانتقال إلى تيليجرام
+            </button>
+        </div>
+    </section>
+
+    <!-- قسم حول -->
+    <section id="about" class="about">
+        <h2 class="section-title">حول YASIN.PY</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>YASIN.PY هو مساعد ذكاء اصطناعي متخصص في لغة برمجة بايثون، تم تطويره لمساعدة المبرمجين من جميع المستويات في رحلتهم البرمجية.</p>
+                <p>يقدم الموقع مساعدة في كتابة الكود، تصحيح الأخطاء، شرح المفاهيم، وبناء المشاريع الكاملة.</p>
+                <div class="developer-info">
+                    <h3>المطور</h3>
+                    <p><i class="fas fa-user"></i> <strong>@YASIN_VIPXIT</strong></p>
+                    <p><i class="fas fa-code"></i> متخصص في تطوير الذكاء الاصطناعي وتطبيقات بايثون</p>
+                </div>
+            </div>
+            <div class="about-stats">
+                <div class="stat">
+                    <h4>+500</h4>
+                    <p>مستخدم نشط</p>
+                </div>
+                <div class="stat">
+                    <h4>+10K</h4>
+                    <p>سؤال تمت الإجابة عليه</p>
+                </div>
+                <div class="stat">
+                    <h4>99%</h4>
+                    <p>رضا العملاء</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- تذييل الصفحة -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <i class="fab fa-python"></i>
+                <h3>YASIN.PY</h3>
+                <p>مساعد الذكاء الاصطناعي للبايثون</p>
+            </div>
+            <div class="footer-links">
+                <a href="#privacy">سياسة الخصوصية</a>
+                <a href="#terms">الشروط والأحكام</a>
+                <a href="#contact">اتصل بنا</a>
+                <a href="#support">الدعم الفني</a>
+            </div>
+            <div class="footer-social">
+                <a href="#"><i class="fab fa-telegram"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>جميع الحقوق محفوظة © 2023 YASIN.PY | تم التطوير بواسطة @YASIN_VIPXIT</p>
+        </div>
+    </footer>
+
+    <!-- نافذة تسجيل الدخول -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</h2>
+            <div class="login-form">
+                <div class="form-group">
+                    <label for="loginToken">رمز الدخول (Token)</label>
+                    <input type="text" id="loginToken" placeholder="أدخل الرمز الخاص بك">
+                </div>
+                <p class="form-note">يمكنك الحصول على رمز الدخول عن طريق الاشتراك عبر بوت تيليجرام</p>
+                <button id="submitLogin" class="btn-primary">تسجيل الدخول</button>
+                <div class="login-options">
+                    <p>أو</p>
+                    <button id="getTokenBtn" class="btn-secondary">الحصول على رمز جديد</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة ترقية الاشتراك -->
+    <div id="upgradeModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2><i class="fas fa-crown"></i> ترقية الاشتراك</h2>
+            <div class="upgrade-info">
+                <p>لترقية حسابك، يرجى اتباع الخطوات التالية:</p>
+                <ol>
+                    <li>انتقل إلى بوت تيليجرام: <strong>@YASIN_VIP_BOT</strong></li>
+                    <li>أرسل رسالة تحتوي على: <code>/subscribe</code></li>
+                    <li>اختر خطة الاشتراك المناسبة</li>
+                    <li>أدخل معرف الدفع: <strong>6808885369</strong></li>
+                    <li>بعد الدفع، ستحصل على رمز تفعيل (Token)</li>
+                    <li>أدخل الرمز في صفحة تسجيل الدخول</li>
+                </ol>
+                <div class="telegram-qr">
+                    <p>مسح رمز تيليجرام:</p>
+                    <div class="qr-placeholder">رمز QR سيظهر هنا</div>
+                </div>
+                <button id="goToTelegram" class="btn-telegram">
+                    <i class="fab fa-telegram"></i> الانتقال إلى تيليجرام الآن
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="3d-background.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
